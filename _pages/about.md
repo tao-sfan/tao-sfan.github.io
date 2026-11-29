@@ -95,48 +95,23 @@ redirect_from:
     </div>
 
     <div class="publication-list">
-      <article class="publication-item">
-        <div class="publication-item__body">
-          <h3>Group Representative Latin Hypercube Design</h3>
-          <p><strong>Sifan Tao</strong> and Peter Chien</p>
-          <p class="publication-venue"><a href="https://epubs.siam.org/journal/sjuqa3">SIAM/ASA Journal on Uncertainty Quantification</a></p>
-        </div>
-        <div class="publication-item__meta">
-          <span class="publication-status publication-status--to-appear">To appear</span>
-        </div>
-      </article>
-
-      <article class="publication-item">
-        <div class="publication-item__body">
-          <h3>Spatiotemporal Origin and Dynamics of Sodium Plating in Sodium-Ion Batteries</h3>
-          <p>Ziqi Yang, <strong>Sifan Tao</strong>, Qianli Xing, and Fang Liu</p>
-        </div>
-        <div class="publication-item__meta">
-          <span class="publication-status">Submitted</span>
-        </div>
-      </article>
-
-      <article class="publication-item">
-        <div class="publication-item__body">
-          <h3>Robust Space-filling Designs for Computer Experiments with Potential Failure Regions</h3>
-          <p><strong>Sifan Tao</strong> and Peter Chien</p>
-          <p class="publication-venue"><a href="https://epubs.siam.org/journal/sjuqa3">SIAM/ASA Journal on Uncertainty Quantification</a></p>
-        </div>
-        <div class="publication-item__meta">
-          <span class="publication-status publication-status--to-appear">To appear</span>
-        </div>
-      </article>
-
-      <article class="publication-item">
-        <div class="publication-item__body">
-          <h3>Overlapping Sliced Latin Hypercube Designs</h3>
-          <p>Xiaoyu Lei*, <strong>Sifan Tao*</strong>, Peter Chien, and Joshua Cape</p>
-          <p class="publication-note">* Equal contribution</p>
-        </div>
-        <div class="publication-item__meta">
-          <span class="publication-status">Submitted</span>
-        </div>
-      </article>
+      {% assign statuses = "Published|To appear|Submitted" | split: "|" %}
+      {% for status in statuses %}
+        {% assign papers = site.data.publications | where: "status", status | sort: "sort_date" | reverse %}
+        {% for paper in papers %}
+          <article class="publication-item">
+            <div class="publication-item__body">
+              <h3>{{ paper.title | escape }}</h3>
+              <p>{{ paper.authors }}</p>
+              {% if paper.venue %}<p class="publication-venue"><a href="{{ paper.venue_url }}">{{ paper.venue | escape }}</a></p>{% endif %}
+              {% if paper.note %}<p class="publication-note">{{ paper.note | escape }}</p>{% endif %}
+            </div>
+            <div class="publication-item__meta">
+              <span class="publication-status publication-status--{{ status | slugify }}">{{ status }}</span>
+            </div>
+          </article>
+        {% endfor %}
+      {% endfor %}
     </div>
 
   </div>

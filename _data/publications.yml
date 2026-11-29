@@ -1,0 +1,26 @@
+# Sort by publication, acceptance, or submission date for the current status.
+# Historical entries use the time that status was recorded on the website.
+- title: "Group Representative Latin Hypercube Design"
+  authors: '<strong>Sifan Tao</strong> and Peter Chien'
+  status: "To appear"
+  sort_date: "2026-09-04T09:37:31"
+  venue: SIAM/ASA Journal on Uncertainty Quantification
+  venue_url: https://epubs.siam.org/journal/sjuqa3
+
+- title: "Spatiotemporal Origin and Dynamics of Sodium Plating in Sodium-Ion Batteries"
+  authors: 'Ziqi Yang, <strong>Sifan Tao</strong>, Qianli Xing, and Fang Liu'
+  status: "Submitted"
+  sort_date: "2026-09-04T09:55:42"
+
+- title: "Robust Space-filling Designs for Computer Experiments with Potential Failure Regions"
+  authors: '<strong>Sifan Tao</strong> and Peter Chien'
+  status: "To appear"
+  sort_date: "2026-11-28T22:25:26"
+  venue: SIAM/ASA Journal on Uncertainty Quantification
+  venue_url: https://epubs.siam.org/journal/sjuqa3
+
+- title: "Overlapping Sliced Latin Hypercube Designs"
+  authors: 'Xiaoyu Lei*, <strong>Sifan Tao*</strong>, Peter Chien, and Joshua Cape'
+  status: "Submitted"
+  sort_date: "2026-09-04T09:37:31"
+  note: "* Equal contribution"
