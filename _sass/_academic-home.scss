@@ -700,7 +700,11 @@ html {
 
   .publication-venue {
     color: var(--home-blue);
-    font-style: italic;
+    font-style: normal;
+
+    cite {
+      font-style: italic;
+    }
   }
 
   .publication-note {
