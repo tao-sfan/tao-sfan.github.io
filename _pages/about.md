@@ -101,12 +101,10 @@ redirect_from:
         {% for paper in papers %}
           <article class="publication-item">
             <div class="publication-item__body">
-              {% if paper.status == "Published" %}
-              <p class="publication-venue">{{ paper.authors }} ({{ paper.sort_date | date: "%Y" }}), “<a href="{{ paper.venue_url }}">{{ paper.title | escape }}</a>,” <em>{{ paper.venue | escape }}</em>, {{ paper.volume }}({{ paper.issue }}), {{ paper.pages }}.</p>
-              {% else %}
-              <h3>{{ paper.title | escape }}</h3>
+              <h3>{% if paper.article_url %}<a href="{{ paper.article_url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
               <p>{{ paper.authors }}</p>
-              {% if paper.venue %}<p class="publication-venue"><a href="{{ paper.venue_url }}">{{ paper.venue | escape }}</a></p>{% endif %}
+              {% if paper.venue %}
+              <p class="publication-venue">{% if paper.venue_url %}<a href="{{ paper.venue_url }}">{{ paper.venue | escape }}</a>{% else %}{{ paper.venue | escape }}{% endif %}{% if paper.volume %}, {{ paper.volume }}{% if paper.issue %}({{ paper.issue }}){% endif %}{% endif %}{% if paper.pages %}, {{ paper.pages }}{% endif %}.</p>
               {% endif %}
               {% if paper.note %}<p class="publication-note">{{ paper.note | escape }}</p>{% endif %}
             </div>
