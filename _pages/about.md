@@ -145,11 +145,6 @@ redirect_from:
             <h4>B.S. in Statistics</h4>
             <p>University of Virginia</p>
           </li>
-          <li>
-            <p class="home-timeline__date">Fall 2020</p>
-            <h4>UVA at Fudan: Go Local</h4>
-            <p>School of Data Science, Fudan University</p>
-          </li>
         </ol>
       </div>
 
